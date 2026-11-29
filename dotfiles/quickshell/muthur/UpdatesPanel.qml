@@ -153,6 +153,12 @@ BarPopup {
                     onClicked: Updates.check()
                 }
 
+                ConfirmButton {
+                    visible: Updates.rebootRequired
+                    action: "REBOOT"
+                    command: ["systemctl", "reboot"]
+                }
+
                 TerminalButton {
                     label: "UPGRADE"
                     visible: Updates.packages.length > 0
